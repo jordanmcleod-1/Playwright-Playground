@@ -20,7 +20,10 @@ test('Abort images', async ({ page, gridwallPage }) => {
 
 //for visual testing, we can use the following test to intercept and rewrite images to a placeholder image, 
 //ensuring that all product images are replaced with the placeholder and have the expected dimensions.
-test('intercept and rewrite images', async ({ page, gridwallPage }) => {
+test('intercept and rewrite images', async ({ page, gridwallPage, browserName }) => {
+
+    test.skip(browserName === 'firefox', 'Skipping due to strict Firefox CORS handling on intercepted payloads');
+
     await page.route('**.jpg', async route => {
         await route.continue({ url: 'https://placehold.co/400x400.png' });
     });
